@@ -1,0 +1,14 @@
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.svg,
+.unknown {
+  width: 100%;
+  height: 100%;
+}
+
+.unknown {
+  color: var(--color-muted);
+}

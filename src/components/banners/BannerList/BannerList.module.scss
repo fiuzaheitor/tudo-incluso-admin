@@ -1,0 +1,65 @@
+@use "../../../styles/mixins" as *;
+
+.box {
+  overflow: hidden;
+  @include card;
+}
+
+.scroll {
+  overflow-x: auto;
+  @include transition(opacity);
+}
+
+.busy {
+  opacity: 0.6;
+}
+
+.table {
+  @include data-table;
+
+  .orderCell {
+    width: space(16);
+    text-align: center;
+  }
+
+  .previewCell {
+    padding-right: 0;
+  }
+
+  .preview {
+    width: space(32);
+    height: space(14);
+  }
+
+  .titleCell {
+    min-width: space(64);
+  }
+
+  .title {
+    font-weight: 500;
+    @include line-clamp(1);
+  }
+
+  .subtitle {
+    color: var(--color-muted);
+    @include line-clamp(1);
+    @include text("xs");
+  }
+
+  .ctaLabel {
+    display: block;
+  }
+
+  .ctaHref {
+    display: block;
+    font-family: var(--font-mono);
+    color: var(--color-muted);
+    @include text("xs");
+  }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: space(1);
+  }
+}

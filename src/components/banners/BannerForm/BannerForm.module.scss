@@ -1,0 +1,37 @@
+@use "../../../styles/mixins" as *;
+
+.form {
+  display: grid;
+  gap: space(5);
+}
+
+.imageGroup {
+  display: grid;
+  gap: space(3);
+}
+
+.preview {
+  width: 100%;
+  aspect-ratio: 16 / 6;
+}
+
+.pair {
+  display: grid;
+  gap: space(5);
+
+  @include up("sm") {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.activeSwitch {
+  @include up("sm") {
+    padding-top: space(7);
+  }
+}
+
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: space(2);
+}

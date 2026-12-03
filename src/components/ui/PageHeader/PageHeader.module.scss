@@ -1,0 +1,34 @@
+@use "../../../styles/mixins" as *;
+
+.header {
+  margin-bottom: space(6);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: space(4);
+}
+
+.text {
+  min-width: 0;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  @include text("2xl");
+}
+
+.description {
+  margin-top: space(1);
+  color: var(--color-muted);
+  @include text("sm");
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: space(2);
+}

@@ -1,0 +1,83 @@
+@use "../../../styles/mixins" as *;
+
+.shell {
+  min-height: 100dvh;
+
+  @include up("lg") {
+    display: flex;
+  }
+}
+
+.skipLink {
+  @include visually-hidden;
+
+  &:focus {
+    position: fixed;
+    top: space(3);
+    left: space(3);
+    z-index: 50;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    border-radius: var(--radius-control);
+    background: var(--color-accent);
+    padding: space(2) space(3);
+    font-weight: 500;
+    color: var(--color-on-accent);
+    @include text("sm");
+  }
+}
+
+.aside {
+  position: sticky;
+  top: 0;
+  display: none;
+  width: space(64);
+  height: 100dvh;
+  flex-shrink: 0;
+  transition: width 200ms $ease;
+
+  @include up("lg") {
+    display: block;
+  }
+}
+
+.collapsed {
+  width: 4.25rem;
+}
+
+.column {
+  min-width: 0;
+  flex: 1;
+
+  @include up("lg") {
+    padding: space(2) space(2) space(2) 0;
+  }
+}
+
+.panel {
+  min-height: 100dvh;
+  background: var(--color-surface);
+
+  @include up("lg") {
+    min-height: calc(100dvh - 1rem);
+    @include card;
+  }
+}
+
+.main {
+  margin: 0 auto;
+  max-width: 90rem;
+  padding: space(6) space(4);
+
+  @include up("sm") {
+    padding: space(6);
+  }
+
+  @include up("lg") {
+    padding: space(8);
+  }
+}

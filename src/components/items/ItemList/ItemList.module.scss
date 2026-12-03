@@ -1,0 +1,122 @@
+@use "../../../styles/mixins" as *;
+
+.toolbar {
+  margin-bottom: space(4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: space(3);
+}
+
+.box {
+  overflow: hidden;
+  @include card;
+}
+
+.results {
+  @include transition(opacity);
+}
+
+.busy {
+  opacity: 0.6;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  @include data-table;
+
+  .thumbCell {
+    width: space(14);
+    padding-right: 0;
+  }
+
+  .nameCell {
+    min-width: space(56);
+  }
+
+  .name {
+    font-weight: 500;
+    @include line-clamp(1);
+
+    @include hover {
+      color: var(--color-accent);
+    }
+  }
+
+  .slug {
+    font-family: var(--font-mono);
+    color: var(--color-muted);
+    @include line-clamp(1);
+    @include text("xs");
+  }
+
+  .oldPrice {
+    display: block;
+    color: var(--color-muted);
+    text-decoration: line-through;
+    @include text("xs");
+  }
+
+  .stock {
+    &[data-level="untracked"] {
+      color: var(--color-muted);
+    }
+
+    &[data-level="out"] {
+      color: var(--color-danger);
+    }
+
+    &[data-level="low"] {
+      color: var(--color-warning);
+    }
+  }
+
+  .featured,
+  .notFeatured {
+    display: inline;
+    width: space(4);
+    height: space(4);
+  }
+
+  .featured {
+    fill: var(--color-warning);
+    color: var(--color-warning);
+  }
+
+  .notFeatured {
+    color: alpha("muted", 50%);
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: space(1.5);
+    color: var(--color-muted);
+    @include text("xs");
+
+    &[data-active="true"] {
+      color: var(--color-fg);
+
+      .statusDot {
+        background: var(--color-success);
+      }
+    }
+  }
+
+  .statusDot {
+    width: space(1.5);
+    height: space(1.5);
+    border-radius: var(--radius-full);
+    background: var(--color-muted);
+  }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: space(1);
+  }
+}

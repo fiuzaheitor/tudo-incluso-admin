@@ -1,0 +1,64 @@
+@use "../../../styles/mixins" as *;
+
+.revenue {
+  display: grid;
+  gap: space(5);
+}
+
+.ribbon {
+  display: flex;
+  height: space(4);
+  gap: space(1);
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-2);
+}
+
+.ribbon span,
+.dot {
+  @each $type in $item-types {
+    &[data-type="#{$type}"] {
+      background: var(--color-#{$type});
+    }
+  }
+}
+
+.list {
+  display: grid;
+  gap: space(4);
+
+  @include up("sm") {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: space(2);
+  color: var(--color-muted);
+  @include text("sm");
+}
+
+.dot {
+  width: space(2.5);
+  height: space(2.5);
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+}
+
+.value {
+  margin-top: space(1);
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  @include text("xl");
+}
+
+.share {
+  font-family: var(--font-mono);
+  color: var(--color-muted);
+  @include text("xs");
+}

@@ -1,0 +1,98 @@
+@use "../../../styles/mixins" as *;
+
+.page {
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: space(12) space(4);
+}
+
+.container {
+  width: 100%;
+  max-width: 24rem;
+}
+
+.brand {
+  margin-bottom: space(8);
+  display: flex;
+  justify-content: center;
+}
+
+.card {
+  overflow: hidden;
+  @include card;
+  background: var(--color-surface);
+}
+
+.stripe {
+  display: flex;
+  height: space(1);
+
+  span {
+    flex: 1;
+  }
+
+  @each $type in $item-types {
+    [data-type="#{$type}"] {
+      background: var(--color-#{$type});
+    }
+  }
+}
+
+.form {
+  display: grid;
+  gap: space(5);
+  padding: space(6);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  @include text("xl");
+}
+
+.subtitle {
+  margin-top: space(1);
+  color: var(--color-muted);
+  @include text("sm");
+}
+
+.password {
+  position: relative;
+
+  input {
+    padding-right: space(10);
+  }
+}
+
+.toggle {
+  position: absolute;
+  top: 50%;
+  right: space(1);
+  transform: translateY(-50%);
+}
+
+.submit {
+  width: 100%;
+}
+
+.footer {
+  margin-top: space(6);
+  text-align: center;
+  color: var(--color-muted);
+  @include text("sm");
+}
+
+.storeLink {
+  color: var(--color-fg);
+  text-decoration: underline;
+  text-decoration-color: var(--color-muted);
+  text-underline-offset: 4px;
+
+  @include hover {
+    text-decoration-color: var(--color-accent);
+  }
+}

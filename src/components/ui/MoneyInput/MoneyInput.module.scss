@@ -1,0 +1,21 @@
+@use "../../../styles/mixins" as *;
+
+.wrapper {
+  position: relative;
+}
+
+.prefix {
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  left: space(3);
+  transform: translateY(-50%);
+  color: var(--color-muted);
+  @include text("sm");
+}
+
+.input {
+  @include control;
+  padding-left: space(10);
+  font-family: var(--font-mono);
+}

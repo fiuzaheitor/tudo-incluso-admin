@@ -1,0 +1,61 @@
+@use "../../../styles/mixins" as *;
+
+.box {
+  overflow: hidden;
+  @include card;
+}
+
+.scroll {
+  overflow-x: auto;
+  @include transition(opacity);
+}
+
+.busy {
+  opacity: 0.6;
+}
+
+.table {
+  @include data-table;
+
+  .iconCell {
+    width: space(14);
+    padding-right: 0;
+  }
+
+  .iconBox {
+    display: flex;
+    width: space(9);
+    height: space(9);
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-2);
+  }
+
+  .nameCell {
+    min-width: space(44);
+  }
+
+  .name {
+    display: block;
+    font-weight: 500;
+  }
+
+  .slug,
+  .iconName {
+    font-family: var(--font-mono);
+    color: var(--color-muted);
+    @include text("xs");
+  }
+
+  .slug {
+    display: block;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: space(1);
+  }
+}

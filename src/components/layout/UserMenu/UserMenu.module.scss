@@ -1,0 +1,102 @@
+@use "../../../styles/mixins" as *;
+
+.trigger {
+  display: flex;
+  height: space(9);
+  align-items: center;
+  gap: space(2);
+  border-radius: var(--radius-control);
+  padding: 0 space(2) 0 space(1);
+  @include transition(color, background-color, border-color);
+
+  @include hover {
+    background: var(--color-surface-2);
+  }
+}
+
+.avatar {
+  display: flex;
+  width: space(7);
+  height: space(7);
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: alpha("accent", 12%);
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--color-accent);
+  @include text("xs");
+}
+
+.name {
+  display: none;
+  max-width: space(40);
+  @include truncate;
+  @include text("sm");
+
+  @include up("md") {
+    display: block;
+  }
+}
+
+.chevron {
+  width: space(4);
+  height: space(4);
+  color: var(--color-muted);
+}
+
+.menu {
+  position: fixed;
+  inset: auto;
+  top: space(16);
+  right: space(3);
+  margin: 0;
+  width: space(64);
+  @include card;
+  background: var(--color-surface-2);
+  padding: space(1.5);
+  color: var(--color-fg);
+  box-shadow: var(--shadow-xl);
+}
+
+.account {
+  padding: space(2) space(3);
+}
+
+.accountName {
+  font-weight: 500;
+  @include truncate;
+  @include text("sm");
+}
+
+.accountEmail {
+  color: var(--color-muted);
+  @include truncate;
+  @include text("xs");
+}
+
+.divider {
+  margin: space(1) 0;
+}
+
+.logout {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: space(2);
+  border-radius: var(--radius-lg);
+  padding: space(2) space(3);
+  color: var(--color-muted);
+  @include text("sm");
+  @include transition(color, background-color, border-color);
+
+  svg {
+    width: space(4);
+    height: space(4);
+  }
+
+  @include hover {
+    background: var(--color-border);
+    color: var(--color-fg);
+  }
+}

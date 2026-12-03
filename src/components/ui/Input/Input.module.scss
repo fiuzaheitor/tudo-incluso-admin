@@ -1,0 +1,9 @@
+@use "../../../styles/mixins" as *;
+
+.input {
+  @include control;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}

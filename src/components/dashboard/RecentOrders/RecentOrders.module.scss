@@ -1,0 +1,23 @@
+@use "../../../styles/mixins" as *;
+
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  @include data-table;
+
+  .code {
+    font-family: var(--font-mono);
+    font-weight: 500;
+
+    @include hover {
+      color: var(--color-accent);
+    }
+  }
+
+  .customer {
+    max-width: space(48);
+    @include truncate;
+  }
+}

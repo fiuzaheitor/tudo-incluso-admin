@@ -1,0 +1,87 @@
+@use "../../../styles/mixins" as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: space(2);
+  border-radius: var(--radius-control);
+  font-weight: 500;
+  white-space: nowrap;
+  @include text("sm");
+  @include transition(color, background-color, border-color);
+
+  svg {
+    width: space(4);
+    height: space(4);
+    flex-shrink: 0;
+  }
+
+  &:disabled {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+}
+
+.primary {
+  height: space(9);
+  padding: 0 space(3.5);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+
+  @include hover {
+    background: alpha("accent", 85%);
+  }
+}
+
+.secondary {
+  height: space(9);
+  padding: 0 space(3.5);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-2);
+  color: var(--color-fg);
+
+  @include hover {
+    background: var(--color-border);
+  }
+}
+
+.ghost {
+  height: space(9);
+  padding: 0 space(3);
+  color: var(--color-muted);
+
+  @include hover {
+    background: var(--color-surface-2);
+    color: var(--color-fg);
+  }
+}
+
+.danger {
+  height: space(9);
+  padding: 0 space(3.5);
+  background: var(--color-danger);
+  color: var(--color-bg);
+
+  @include hover {
+    background: alpha("danger", 85%);
+  }
+}
+
+.icon,
+.iconDanger {
+  width: space(8);
+  height: space(8);
+  color: var(--color-muted);
+
+  @include hover {
+    background: var(--color-surface-2);
+    color: var(--color-fg);
+  }
+}
+
+.iconDanger {
+  @include hover {
+    color: var(--color-danger);
+  }
+}

@@ -1,0 +1,146 @@
+@use "../../../styles/mixins" as *;
+
+.columns {
+  display: grid;
+  align-items: start;
+  gap: space(6);
+
+  @include up("xl") {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+  }
+}
+
+.sideColumn {
+  display: grid;
+  align-content: start;
+  gap: space(6);
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  @include data-table($hover-rows: false);
+
+  .itemCell {
+    min-width: space(64);
+  }
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: space(3);
+}
+
+.itemInfo {
+  min-width: 0;
+}
+
+.itemName {
+  font-weight: 500;
+  @include line-clamp(2);
+
+  @at-root a#{&} {
+    @include hover {
+      color: var(--color-accent);
+    }
+  }
+}
+
+.itemMeta {
+  margin-top: space(1);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: space(2);
+}
+
+.note {
+  color: var(--color-muted);
+  @include text("xs");
+}
+
+.totals {
+  display: grid;
+  gap: space(2);
+  border-top: 1px solid var(--color-border);
+  padding: space(4) space(5);
+  @include text("sm");
+
+  dt {
+    color: var(--color-muted);
+  }
+
+  dd {
+    font-family: var(--font-mono);
+  }
+}
+
+.totalRow,
+.grandTotal {
+  display: flex;
+  justify-content: space-between;
+  gap: space(4);
+}
+
+.grandTotal {
+  border-top: 1px solid var(--color-border);
+  padding-top: space(3);
+  @include text("base");
+
+  dt {
+    font-weight: 500;
+    color: var(--color-fg);
+  }
+
+  dd {
+    font-weight: 600;
+  }
+}
+
+.customer {
+  display: grid;
+  gap: space(0.5);
+  @include text("sm");
+}
+
+.customerName {
+  font-weight: 500;
+}
+
+.email {
+  color: var(--color-muted);
+  text-underline-offset: 4px;
+
+  @include hover {
+    color: var(--color-fg);
+    text-decoration: underline;
+  }
+}
+
+.facts {
+  display: grid;
+  gap: space(3);
+  @include text("sm");
+
+  dt {
+    color: var(--color-muted);
+  }
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.simulated {
+  margin-top: space(3);
+  color: var(--color-muted);
+  @include text("xs");
+}
+
+.removed {
+  color: var(--color-muted);
+  @include text("sm");
+}

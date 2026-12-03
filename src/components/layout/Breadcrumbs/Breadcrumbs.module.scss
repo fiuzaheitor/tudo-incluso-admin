@@ -1,0 +1,40 @@
+@use "../../../styles/mixins" as *;
+
+.breadcrumbs {
+  min-width: 0;
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  gap: space(1.5);
+  @include text("sm");
+}
+
+.item {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: space(1.5);
+}
+
+.separator {
+  width: space(3.5);
+  height: space(3.5);
+  flex-shrink: 0;
+  color: var(--color-muted);
+}
+
+.current {
+  font-weight: 500;
+  @include truncate;
+}
+
+.link {
+  color: var(--color-muted);
+  @include truncate;
+
+  @include hover {
+    color: var(--color-fg);
+  }
+}

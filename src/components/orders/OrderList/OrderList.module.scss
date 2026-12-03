@@ -1,0 +1,83 @@
+@use "../../../styles/mixins" as *;
+
+.toolbar {
+  margin-bottom: space(4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: space(3);
+}
+
+.box {
+  overflow: hidden;
+  @include card;
+}
+
+.results {
+  @include transition(opacity);
+}
+
+.busy {
+  opacity: 0.6;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  @include data-table;
+
+  .code {
+    font-family: var(--font-mono);
+    font-weight: 500;
+
+    @include hover {
+      color: var(--color-accent);
+    }
+  }
+
+  .lines {
+    margin-top: space(1);
+    display: flex;
+    align-items: center;
+    gap: space(1);
+  }
+
+  .dot {
+    width: space(1.5);
+    height: space(1.5);
+    border-radius: var(--radius-full);
+
+    @each $type in $item-types {
+      &[data-type="#{$type}"] {
+        background: var(--color-#{$type});
+      }
+    }
+  }
+
+  .count {
+    margin-left: space(1);
+    color: var(--color-muted);
+    @include text("xs");
+  }
+
+  .customerCell {
+    min-width: space(48);
+  }
+
+  .block {
+    display: block;
+  }
+
+  .email {
+    display: block;
+    color: var(--color-muted);
+    @include text("xs");
+  }
+
+  .actionCell {
+    width: space(12);
+  }
+}

@@ -1,0 +1,27 @@
+@use "../../../styles/mixins" as *;
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: space(3);
+  padding: space(12) space(6);
+  text-align: center;
+}
+
+.icon {
+  width: space(6);
+  height: space(6);
+  color: var(--color-danger);
+}
+
+.title {
+  font-weight: 500;
+}
+
+.message {
+  margin-top: space(1);
+  max-width: 28rem;
+  color: var(--color-muted);
+  @include text("sm");
+}

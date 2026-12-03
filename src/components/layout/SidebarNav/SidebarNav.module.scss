@@ -1,0 +1,85 @@
+@use "../../../styles/mixins" as *;
+
+.nav {
+  display: grid;
+  gap: space(5);
+}
+
+.group {
+  display: grid;
+  gap: space(0.5);
+}
+
+.divider {
+  margin: 0 space(2) space(1.5);
+}
+
+.groupLabel {
+  padding: 0 space(3) space(1.5);
+  color: var(--color-muted);
+  @include text("xs");
+}
+
+.link {
+  position: relative;
+  display: flex;
+  height: space(9);
+  align-items: center;
+  gap: space(3);
+  border-radius: var(--radius-control);
+  padding: 0 space(3);
+  color: var(--color-muted);
+  @include text("sm");
+  @include transition(color, background-color, border-color);
+
+  @include hover {
+    background: var(--color-surface);
+    color: var(--color-fg);
+  }
+
+  &[aria-current="page"] {
+    background: var(--color-surface-2);
+    color: var(--color-fg);
+  }
+}
+
+.icon {
+  width: space(4);
+  height: space(4);
+  flex-shrink: 0;
+
+  .link[aria-current="page"] & {
+    color: var(--color-accent);
+  }
+}
+
+.label {
+  @include truncate;
+}
+
+.tooltip {
+  pointer-events: none;
+  position: absolute;
+  left: 100%;
+  z-index: 30;
+  margin-left: space(3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+  padding: space(1) space(2);
+  white-space: nowrap;
+  color: var(--color-fg);
+  opacity: 0;
+  @include text("xs");
+  @include transition(opacity);
+
+  .link:focus-visible & {
+    opacity: 1;
+  }
+
+  @media (hover: hover) {
+    .link:hover & {
+      opacity: 1;
+    }
+  }
+}

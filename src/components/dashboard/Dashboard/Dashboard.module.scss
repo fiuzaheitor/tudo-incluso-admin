@@ -1,0 +1,54 @@
+@use "../../../styles/mixins" as *;
+
+@include pulse-keyframes;
+
+.layout {
+  display: grid;
+  gap: space(6);
+}
+
+.row {
+  display: grid;
+  gap: space(6);
+
+  @include up("xl") {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.wide {
+  @include up("xl") {
+    grid-column: span 2 / span 2;
+  }
+}
+
+.periodTotal {
+  font-family: var(--font-mono);
+  @include text("sm");
+}
+
+.seeAll {
+  color: var(--color-muted);
+  text-underline-offset: 4px;
+  @include text("sm");
+
+  @include hover {
+    color: var(--color-fg);
+    text-decoration: underline;
+  }
+}
+
+.skeletonKpis,
+.skeletonBlock {
+  border-radius: var(--radius-card);
+  background: var(--color-border);
+  @include pulse;
+}
+
+.skeletonKpis {
+  height: space(28);
+}
+
+.skeletonBlock {
+  height: space(80);
+}

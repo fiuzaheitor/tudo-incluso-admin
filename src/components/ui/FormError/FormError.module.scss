@@ -1,0 +1,20 @@
+@use "../../../styles/mixins" as *;
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: space(2);
+  border: 1px solid alpha("danger", 30%);
+  border-radius: var(--radius-control);
+  background: alpha("danger", 10%);
+  padding: space(2.5) space(3);
+  color: var(--color-danger);
+  @include text("sm");
+
+  svg {
+    margin-top: 1px;
+    width: space(4);
+    height: space(4);
+    flex-shrink: 0;
+  }
+}

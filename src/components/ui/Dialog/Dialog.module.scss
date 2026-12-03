@@ -1,0 +1,47 @@
+@use "../../../styles/mixins" as *;
+
+.dialog {
+  margin: auto;
+  max-height: calc(100dvh - 2rem);
+  width: min(36rem, calc(100% - 2rem));
+  @include card;
+  background: var(--color-surface);
+  padding: 0;
+  color: var(--color-fg);
+
+  &::backdrop {
+    background: var(--color-backdrop);
+  }
+}
+
+.content {
+  position: relative;
+  padding: space(5);
+
+  @include up("sm") {
+    padding: space(6);
+  }
+}
+
+.title {
+  padding-right: space(10);
+  font-family: var(--font-display);
+  font-weight: 600;
+  @include text("lg");
+}
+
+.description {
+  margin-top: space(1.5);
+  color: var(--color-muted);
+  @include text("sm");
+}
+
+.body {
+  margin-top: space(5);
+}
+
+.close {
+  position: absolute;
+  top: space(4);
+  right: space(4);
+}

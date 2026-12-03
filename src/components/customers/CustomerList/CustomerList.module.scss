@@ -1,0 +1,55 @@
+@use "../../../styles/mixins" as *;
+
+.toolbar {
+  margin-bottom: space(4);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.box {
+  overflow: hidden;
+  @include card;
+}
+
+.results {
+  @include transition(opacity);
+}
+
+.busy {
+  opacity: 0.6;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  @include data-table;
+
+  .nameCell {
+    min-width: space(44);
+    font-weight: 500;
+  }
+
+  .email {
+    text-underline-offset: 4px;
+
+    @include hover {
+      color: var(--color-fg);
+      text-decoration: underline;
+    }
+  }
+
+  .role {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    padding: space(0.5) space(2);
+    color: var(--color-muted);
+    @include text("xs");
+
+    &[data-role="admin"] {
+      border-color: alpha("accent", 30%);
+      color: var(--color-accent);
+    }
+  }
+}

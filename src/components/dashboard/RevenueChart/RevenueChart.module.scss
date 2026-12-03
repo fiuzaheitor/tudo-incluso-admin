@@ -1,0 +1,42 @@
+@use "../../../styles/mixins" as *;
+
+.chart {
+  display: block;
+  max-width: 100%;
+}
+
+.gridLine {
+  stroke: var(--color-border);
+}
+
+.axisLabel {
+  fill: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.line {
+  stroke: var(--color-accent);
+}
+
+.guide {
+  stroke: alpha("muted", 40%);
+  opacity: 0;
+}
+
+.point {
+  fill: var(--color-accent);
+  stroke: var(--color-surface);
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .day:hover .guide,
+  .day:hover .point {
+    opacity: 1;
+  }
+}
+
+.lastPoint {
+  fill: var(--color-accent);
+}

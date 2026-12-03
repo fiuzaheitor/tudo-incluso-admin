@@ -1,0 +1,16 @@
+@use "../../../styles/mixins" as *;
+
+@include pulse-keyframes;
+
+.skeleton {
+  display: grid;
+  gap: space(2);
+  padding: space(4);
+}
+
+.row {
+  height: space(10);
+  border-radius: var(--radius-lg);
+  background: var(--color-border);
+  @include pulse;
+}

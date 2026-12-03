@@ -1,0 +1,164 @@
+@use "sass:map";
+@forward "tokens";
+@use "tokens" as *;
+
+@function alpha($name, $amount) {
+  @return color-mix(in oklab, var(--color-#{$name}) $amount, transparent);
+}
+
+@mixin up($breakpoint) {
+  @media (width >= #{map.get($breakpoints, $breakpoint)}) {
+    @content;
+  }
+}
+
+@mixin down($breakpoint) {
+  @media (width < #{map.get($breakpoints, $breakpoint)}) {
+    @content;
+  }
+}
+
+@mixin hover {
+  @media (hover: hover) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+@mixin text($size) {
+  font-size: map.get($font-sizes, $size);
+  line-height: var(--leading-#{$size});
+}
+
+@mixin transition($properties...) {
+  transition-property: $properties;
+  transition-timing-function: $ease;
+  transition-duration: 150ms;
+}
+
+@mixin focus-ring {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin line-clamp($lines) {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: $lines;
+}
+
+@mixin card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+@mixin pulse-keyframes {
+  @keyframes pulse {
+    50% {
+      opacity: 0.5;
+    }
+  }
+}
+
+@mixin pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@mixin control {
+  width: 100%;
+  border: 1px solid alpha("muted", 70%);
+  border-radius: var(--radius-control);
+  background: var(--color-bg);
+  padding: space(2) space(3);
+  color: var(--color-fg);
+  @include text("sm");
+  @include transition(color, background-color, border-color);
+
+  &::placeholder {
+    color: var(--color-muted);
+  }
+
+  @include hover {
+    border-color: var(--color-muted);
+  }
+
+  &[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+}
+
+@mixin data-table($hover-rows: true) {
+  width: 100%;
+  @include text("sm");
+
+  thead {
+    border-bottom: 1px solid var(--color-border);
+    background: alpha("surface-2", 50%);
+  }
+
+  th {
+    padding: space(2.5) space(4);
+    text-align: left;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--color-muted);
+    @include text("xs");
+  }
+
+  td {
+    padding: space(3) space(4);
+    vertical-align: middle;
+  }
+
+  tbody > tr:not(:last-child) {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  @if $hover-rows {
+    tbody > tr {
+      @include hover {
+        background: var(--color-surface-2);
+      }
+    }
+  }
+
+  .right {
+    text-align: right;
+  }
+
+  .center {
+    text-align: center;
+  }
+
+  .nowrap {
+    white-space: nowrap;
+  }
+
+  .muted {
+    color: var(--color-muted);
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+  }
+}

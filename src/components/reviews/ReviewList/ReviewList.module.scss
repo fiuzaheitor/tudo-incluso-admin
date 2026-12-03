@@ -1,0 +1,63 @@
+@use "../../../styles/mixins" as *;
+
+.box {
+  overflow: hidden;
+  @include card;
+}
+
+.results {
+  @include transition(opacity);
+}
+
+.busy {
+  opacity: 0.6;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  @include data-table;
+
+  .itemCell {
+    min-width: space(52);
+  }
+
+  .itemLink {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: space(1.5);
+    font-weight: 500;
+
+    @include hover {
+      color: var(--color-accent);
+    }
+  }
+
+  .itemName {
+    @include line-clamp(2);
+  }
+
+  .external {
+    margin-top: space(0.5);
+    width: space(3.5);
+    height: space(3.5);
+    flex-shrink: 0;
+    color: var(--color-muted);
+  }
+
+  .commentCell {
+    min-width: space(64);
+  }
+
+  .comment {
+    max-width: 36rem;
+    color: var(--color-muted);
+    @include line-clamp(2);
+  }
+
+  .actionCell {
+    width: space(12);
+  }
+}

@@ -1,0 +1,11 @@
+@use "../../../styles/mixins" as *;
+
+.form {
+  display: grid;
+  gap: space(3);
+}
+
+.locked {
+  color: var(--color-muted);
+  @include text("sm");
+}

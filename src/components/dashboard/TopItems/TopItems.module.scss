@@ -1,0 +1,46 @@
+@use "../../../styles/mixins" as *;
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: space(3);
+  padding: space(3) space(5);
+  @include text("sm");
+
+  &:not(:last-child) {
+    border-bottom: 1px solid var(--color-border);
+  }
+}
+
+.rank {
+  width: space(4);
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  color: var(--color-muted);
+  @include text("xs");
+}
+
+.info {
+  min-width: 0;
+  flex: 1;
+}
+
+.name {
+  display: block;
+  @include truncate;
+
+  @at-root a#{&} {
+    @include hover {
+      color: var(--color-accent);
+    }
+  }
+}
+
+.quantity {
+  color: var(--color-muted);
+  @include text("xs");
+}
+
+.revenue {
+  font-family: var(--font-mono);
+}

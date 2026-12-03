@@ -1,0 +1,12 @@
+@use "../../../styles/mixins" as *;
+
+.actions {
+  display: grid;
+  gap: space(4);
+}
+
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: space(2);
+}

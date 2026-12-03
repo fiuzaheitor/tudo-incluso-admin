@@ -1,0 +1,17 @@
+@use "../../../styles/mixins" as *;
+
+.sidebar {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: space(6);
+  padding: space(4) space(3);
+}
+
+.home {
+  display: flex;
+  height: space(9);
+  align-items: center;
+  border-radius: var(--radius-control);
+  padding: 0 space(1.5);
+}

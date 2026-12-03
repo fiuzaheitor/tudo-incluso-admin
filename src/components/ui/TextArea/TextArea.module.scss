@@ -1,0 +1,9 @@
+@use "../../../styles/mixins" as *;
+
+.textarea {
+  @include control;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}

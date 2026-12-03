@@ -1,0 +1,21 @@
+@use "../../../styles/mixins" as *;
+
+.stars {
+  display: flex;
+  align-items: center;
+  gap: space(0.5);
+
+  svg {
+    width: space(3.5);
+    height: space(3.5);
+  }
+}
+
+.filled {
+  fill: var(--color-warning);
+  color: var(--color-warning);
+}
+
+.empty {
+  color: alpha("muted", 50%);
+}

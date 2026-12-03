@@ -1,0 +1,61 @@
+@use "../../../styles/mixins" as *;
+
+.switch {
+  display: flex;
+  align-items: center;
+  gap: space(4);
+}
+
+.spread {
+  justify-content: space-between;
+}
+
+.label {
+  display: block;
+  font-weight: 500;
+  @include text("sm");
+}
+
+.hint {
+  display: block;
+  color: var(--color-muted);
+  @include text("xs");
+}
+
+.control {
+  position: relative;
+  width: space(9);
+  height: space(5);
+  flex-shrink: 0;
+  cursor: pointer;
+  appearance: none;
+  border-radius: var(--radius-full);
+  background: var(--color-border);
+  @include transition(color, background-color, border-color);
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: space(0.5);
+    left: space(0.5);
+    width: space(4);
+    height: space(4);
+    border-radius: var(--radius-full);
+    background: var(--color-muted);
+    @include transition(transform);
+  }
+
+  &:checked {
+    background: var(--color-accent);
+
+    &::before {
+      transform: translateX(space(4));
+      background: var(--color-on-accent);
+    }
+  }
+
+  &:disabled {
+    cursor: wait;
+    opacity: 0.6;
+  }
+}

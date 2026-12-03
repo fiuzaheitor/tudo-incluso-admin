@@ -1,0 +1,26 @@
+@use "../../../styles/mixins" as *;
+
+.form {
+  position: relative;
+  width: 100%;
+
+  @include up("sm") {
+    width: space(80);
+  }
+}
+
+.icon {
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  left: space(3);
+  width: space(4);
+  height: space(4);
+  transform: translateY(-50%);
+  color: var(--color-muted);
+}
+
+.input {
+  @include control;
+  padding-left: space(9);
+}

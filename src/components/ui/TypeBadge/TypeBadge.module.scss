@@ -1,0 +1,26 @@
+@use "../../../styles/mixins" as *;
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: space(1);
+  border: 1px solid;
+  border-radius: var(--radius-full);
+  padding: space(0.5) space(2);
+  font-weight: 500;
+  white-space: nowrap;
+  @include text("xs");
+
+  svg {
+    width: space(3);
+    height: space(3);
+  }
+
+  @each $type in $item-types {
+    &[data-type="#{$type}"] {
+      border-color: alpha($type, 25%);
+      background: alpha($type, 10%);
+      color: var(--color-#{$type});
+    }
+  }
+}
